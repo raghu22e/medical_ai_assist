@@ -82,6 +82,46 @@ The app runs with a blank `.env` — no credentials required to get started.
 > initialization fails for any reason, but empty is still the correct way
 > to say "not configured yet".
 
+### Model weights are not in this repo
+
+`.gitignore` excludes `models/*.h5`, `*.pkl` and `*.pt`. They total ~613 MB
+and `eye.h5` alone is over GitHub's 100 MB per-file limit, so a fresh clone
+has `models/model_loader.py` but none of the weights.
+
+**The app still starts without them.** `model_loader.py` checks each path and
+marks a missing model `unavailable` with a `Weights file not found` message
+rather than crashing — the chat, OCR report workflow, RAG and YouTube
+features all work. Only the image classifiers are dark, and the UI shows each
+one as unavailable.
+
+Drop the files into `models/` to turn them on. Nothing else to configure:
+`config/models_config.json` already points at these exact paths.
+
+| File | Size | Modality | Registered in `models_config.json` |
+|---|---|---|---|
+| `eye.h5` | 310 MB | Eye images | yes — `eye_model` |
+| `pneumonia_model.h5` | 206 MB | Chest X-rays | yes — `pneumonia_model` |
+| `brain_model.h5` | 58 MB | Brain MRI | yes — `brain_model` |
+| `SKin.pkl` | 20 MB | Skin images | yes — `skin_model` |
+| `caugh.pt` | 21 MB | Cough audio | **no** — see §4, not wired up |
+
+Verify a download finished intact:
+
+```bash
+cd models
+sha256sum -c ../scripts/models.sha256     # Windows: certutil -hashfile eye.h5 SHA256
+```
+
+If you only have some of the files, set `"enabled": false` on the missing
+entries in `config/models_config.json`. That keeps the slot wired into the UI
+and suppresses the startup warning.
+
+> **Where to get them.** They are not published anywhere yet — ask the project
+> owner for a copy. If you are the owner and want them distributed with the
+> repo, Git LFS handles the three smaller files, but `eye.h5` at 310 MB will
+> need external hosting (a release asset is capped at 2 GB and is the simplest
+> route).
+
 ### OCR (needed only for the report workflow)
 
 The default engine is **EasyOCR** — pip-installable, no system binary:
@@ -446,6 +486,10 @@ one network can produce the same output size.
 
 Each file below was opened and inspected directly (architecture and shapes
 only — nothing was run or retrained) so the config matches reality.
+
+> These files are **not in the repo** — see
+> [Model weights are not in this repo](#model-weights-are-not-in-this-repo)
+> in §2 for why, and for what the app does without them.
 
 **`eye.h5` — loads and runs.** Verified from the file: Keras 3 `Sequential`,
 input `224×224×3`, output `Dense(4, softmax)`, 32 layers, no `Rescaling`

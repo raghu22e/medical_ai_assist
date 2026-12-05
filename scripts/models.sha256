@@ -1,0 +1,8 @@
+# SHA-256 checksums for the weights files that .gitignore keeps out of the repo.
+# Verify from inside models/:   sha256sum -c ../scripts/models.sha256
+# Windows:                      certutil -hashfile eye.h5 SHA256
+0ad09ce974da879ce901f7f9e8ae90126a4551c1039966ea1e5049c43a999e05 *SKin.pkl
+f63eb0b77508a1ac03aff38128f914a7ee1fe4f08bfa30773e44dbcfc4313105 *brain_model.h5
+e9be322a0a5203091a9396a41fab06c6a96c713a5e9c9f4d5dc16c9303ea291a *caugh.pt
+e2aa3f9bd1339be743f0b679dcdc851ba41a31970cf195fec8da1bc7a94bb3ce *eye.h5
+163177e0266df0f6bfdd11302fa3b21ce1a7f777860e1ccb04440ffb77400c0d *pneumonia_model.h5
