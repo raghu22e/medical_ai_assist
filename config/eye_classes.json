@@ -1,0 +1,7 @@
+{
+  "_comment": "GUESSED from common 4-class eye-disease Kaggle datasets - this is NOT verified against your actual training labels. Index order MUST exactly match your training generator's class_indices (e.g. print(train_generator.class_indices) in your training notebook). Replace these values before trusting predictions.",
+  "0": "Cataract",
+  "1": "Diabetic Retinopathy",
+  "2": "Glaucoma",
+  "3": "Normal"
+}

@@ -1,0 +1,7 @@
+{
+  "_comment": "VERIFIED - order supplied by the project owner on 2026-09-28 for models/brain_model.h5 (VGG16 + GAP + Dense(128) + Dense(64) + Dense(4, softmax), categorical_crossentropy). NOTE this is NOT alphabetical order, so do not 'correct' it to match flow_from_directory's default.",
+  "0": "No Tumor",
+  "1": "Glioma",
+  "2": "Pituitary",
+  "3": "Meningioma"
+}

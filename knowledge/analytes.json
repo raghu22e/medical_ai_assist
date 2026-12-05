@@ -1,0 +1,248 @@
+{
+  "_readme": "Patient-education information about common laboratory tests, used to explain values extracted from an uploaded report. Matched case-insensitively against the test name OCR found, using 'aliases'. Everything here is general background only: it explains what a test measures and what commonly moves it, never what the person's own result means clinically, and never any medicine, dose or treatment. Reference ranges deliberately are NOT stored here - the range printed on the person's own report is the one their laboratory validated, and ranges differ between labs, analysers, ages and sexes.",
+
+  "analytes": {
+    "creatinine": {
+      "aliases": ["creatinine", "serum creatinine", "s creatinine", "creat"],
+      "what_it_measures": "Creatinine is a waste product made at a fairly steady rate by muscle. The kidneys filter it out of the blood, so the level in blood is widely used as an indirect indicator of how well the kidneys are filtering.",
+      "high_means": "A raised creatinine generally suggests the kidneys are filtering less than expected, but it is affected by muscle mass, hydration and recent protein intake, so it is interpreted alongside eGFR, urea and the person's usual baseline.",
+      "low_means": "A low creatinine is usually of little concern on its own and often simply reflects lower muscle mass, which is common in older or smaller people and in pregnancy.",
+      "common_causes_high": [
+        "Dehydration, which is common and often reversible",
+        "Reduced kidney function, either long-standing or new",
+        "Reduced blood flow to the kidneys",
+        "Some medicines that affect kidney filtration",
+        "High muscle mass or heavy exercise shortly before the test"
+      ],
+      "common_causes_low": [
+        "Low muscle mass",
+        "Pregnancy",
+        "Prolonged bed rest"
+      ],
+      "related_tests": ["eGFR", "Urea", "Sodium", "Potassium"],
+      "urgency_note": "A creatinine well outside the printed range, or one that has risen sharply compared with previous results, should be reviewed by the requesting clinician without delay."
+    },
+
+    "urea": {
+      "aliases": ["urea", "blood urea", "bun", "blood urea nitrogen", "s urea"],
+      "what_it_measures": "Urea is the waste product formed when the body breaks down protein. Like creatinine it is cleared by the kidneys, so it is usually read together with creatinine rather than on its own.",
+      "high_means": "Urea rises when the kidneys clear less, but it is also pushed up by dehydration, a high-protein diet and bleeding into the gut, so a raised urea with a normal creatinine often points to something other than kidney disease.",
+      "low_means": "A low urea is rarely significant and can reflect a low-protein diet, pregnancy, or liver disease.",
+      "common_causes_high": [
+        "Dehydration",
+        "Reduced kidney function",
+        "A high-protein diet",
+        "Bleeding into the digestive tract",
+        "Heart failure reducing blood flow to the kidneys"
+      ],
+      "common_causes_low": [
+        "Low protein intake",
+        "Pregnancy",
+        "Liver disease"
+      ],
+      "related_tests": ["Creatinine", "eGFR"],
+      "urgency_note": "Interpreted alongside creatinine rather than alone. A marked rise in both warrants prompt review."
+    },
+
+    "hemoglobin": {
+      "aliases": ["hemoglobin", "haemoglobin", "hb", "hgb"],
+      "what_it_measures": "Haemoglobin is the protein in red blood cells that carries oxygen around the body. The level indicates how much oxygen-carrying capacity the blood has.",
+      "high_means": "A raised haemoglobin can reflect dehydration concentrating the blood, living at high altitude, smoking, or less commonly a condition causing the body to overproduce red cells.",
+      "low_means": "A haemoglobin below the printed range is what is generally called anaemia. Anaemia is a finding rather than a diagnosis - the important question is always what is causing it, and the cause matters far more than the number itself.",
+      "common_causes_high": [
+        "Dehydration",
+        "Living at high altitude",
+        "Smoking",
+        "Chronic lung disease",
+        "Rarely, a bone marrow disorder"
+      ],
+      "common_causes_low": [
+        "Iron deficiency, the most common cause worldwide",
+        "Blood loss, including heavy periods or slow bleeding from the gut",
+        "Deficiency of vitamin B12 or folate",
+        "Long-term conditions such as kidney disease or chronic inflammation",
+        "Some inherited conditions such as thalassaemia or sickle cell disease"
+      ],
+      "related_tests": ["MCV", "Ferritin", "Iron", "Vitamin B12", "Folate"],
+      "urgency_note": "A markedly low haemoglobin, or anaemia with chest pain, breathlessness at rest, fainting or visible bleeding, needs urgent medical assessment."
+    },
+
+    "potassium": {
+      "aliases": ["potassium", "k", "serum potassium", "k+"],
+      "what_it_measures": "Potassium is an electrolyte that is essential for nerve signalling and for normal heart and muscle function. The body keeps it within a narrow range, mostly by adjusting how much the kidneys excrete.",
+      "high_means": "A raised potassium matters because the heart's electrical rhythm is sensitive to it. It is also one of the results most often falsely elevated by the sample itself - if red cells are damaged during collection they release potassium, so a repeat sample is frequently requested.",
+      "low_means": "A low potassium can cause muscle weakness, cramps and, if pronounced, disturbances of heart rhythm.",
+      "common_causes_high": [
+        "A difficult blood draw damaging the sample, which is common and not a real result",
+        "Reduced kidney function",
+        "Some medicines, including certain blood pressure treatments",
+        "Dehydration"
+      ],
+      "common_causes_low": [
+        "Vomiting or diarrhoea",
+        "Diuretic medicines",
+        "Poor dietary intake",
+        "Some hormonal conditions"
+      ],
+      "related_tests": ["Sodium", "Creatinine", "eGFR"],
+      "urgency_note": "Potassium is one of the results laboratories flag most urgently. A value well outside the printed range should be discussed with the requesting clinician promptly, especially alongside palpitations, marked weakness or feeling faint."
+    },
+
+    "sodium": {
+      "aliases": ["sodium", "na", "serum sodium", "na+"],
+      "what_it_measures": "Sodium is the main electrolyte in the fluid outside the body's cells. It is closely tied to the body's water balance, so the sodium level usually says more about hydration than about salt intake.",
+      "high_means": "A raised sodium usually reflects a shortage of water relative to salt - most often simple dehydration.",
+      "low_means": "A low sodium usually reflects too much water relative to salt. It is one of the most common abnormalities on blood tests and has a wide range of causes, from medicines to hormonal conditions.",
+      "common_causes_high": ["Dehydration", "Insufficient fluid intake", "Excessive fluid losses"],
+      "common_causes_low": [
+        "Diuretic medicines",
+        "Excess fluid intake",
+        "Heart, liver or kidney disease",
+        "Some hormonal conditions",
+        "Vomiting or diarrhoea"
+      ],
+      "related_tests": ["Potassium", "Urea", "Creatinine"],
+      "urgency_note": "Sodium well outside the printed range, particularly with confusion, drowsiness or seizures, needs urgent assessment."
+    },
+
+    "glucose": {
+      "aliases": [
+        "glucose", "glucose fasting", "fasting glucose", "fbs",
+        "fasting blood sugar", "blood sugar", "random glucose", "rbs"
+      ],
+      "what_it_measures": "Blood glucose is the amount of sugar circulating in the blood, the body's main immediate energy source. It is normally held within a fairly narrow band by insulin and other hormones.",
+      "high_means": "A raised glucose may indicate that the body is not regulating blood sugar normally. Whether this represents diabetes, pre-diabetes, or simply the effect of a recent meal, illness or stress depends entirely on how the sample was taken and on repeat testing - a single raised reading is not a diagnosis.",
+      "low_means": "A low glucose can cause shakiness, sweating, confusion and, if severe, loss of consciousness. It is most often seen in people taking treatment for diabetes.",
+      "common_causes_high": [
+        "Eating shortly before a test that was meant to be fasting",
+        "Diabetes or pre-diabetes",
+        "Acute illness, infection or physical stress",
+        "Some medicines, including steroids"
+      ],
+      "common_causes_low": [
+        "Treatment for diabetes lowering glucose more than intended",
+        "Prolonged fasting",
+        "Heavy alcohol intake",
+        "Rarely, hormonal or pancreatic conditions"
+      ],
+      "related_tests": ["HbA1c", "Oral glucose tolerance test"],
+      "urgency_note": "A very high glucose with excessive thirst, frequent urination, vomiting or drowsiness, or a low glucose with confusion or reduced consciousness, needs urgent medical attention. HbA1c is normally used alongside glucose to assess control over time."
+    },
+
+    "hba1c": {
+      "aliases": ["hba1c", "glycated hemoglobin", "glycated haemoglobin", "a1c"],
+      "what_it_measures": "HbA1c reflects the average blood glucose over roughly the previous two to three months, by measuring how much glucose has become attached to haemoglobin. Unlike a single glucose reading it is not affected by whether the person has recently eaten.",
+      "high_means": "A raised HbA1c indicates that average blood glucose has been higher than typical over recent months.",
+      "low_means": "A low HbA1c is uncommon and may reflect conditions that shorten red blood cell lifespan, or recent blood loss or transfusion.",
+      "common_causes_high": ["Diabetes or pre-diabetes", "Diabetes treatment not achieving target", "Acute or chronic illness"],
+      "common_causes_low": ["Conditions shortening red cell survival", "Recent blood loss or transfusion", "Some anaemias"],
+      "related_tests": ["Glucose"],
+      "urgency_note": "HbA1c reflects a trend rather than an emergency value, and is best discussed at a planned appointment."
+    },
+
+    "cholesterol": {
+      "aliases": ["cholesterol", "total cholesterol", "ldl", "hdl", "triglycerides", "lipid profile"],
+      "what_it_measures": "A lipid profile measures fats in the blood. Total cholesterol, LDL ('bad'), HDL ('good') and triglycerides are each considered separately, because the balance between them matters more than any single figure.",
+      "high_means": "Raised LDL or triglycerides are associated over time with a higher risk of cardiovascular disease. Risk is always assessed alongside blood pressure, smoking, diabetes, age and family history - never from the lipid numbers alone.",
+      "low_means": "A low total cholesterol is not usually a concern on its own, though a low HDL is considered unfavourable.",
+      "common_causes_high": [
+        "Diet high in saturated fat",
+        "Limited physical activity",
+        "Being overweight",
+        "Inherited conditions such as familial hypercholesterolaemia",
+        "Diabetes, underactive thyroid or kidney disease"
+      ],
+      "common_causes_low": ["Malnutrition", "Overactive thyroid", "Liver disease"],
+      "related_tests": ["HbA1c", "Blood pressure"],
+      "urgency_note": "Lipid results describe long-term risk and are normally reviewed at a planned appointment rather than urgently."
+    },
+
+    "tsh": {
+      "aliases": ["tsh", "thyroid stimulating hormone", "thyrotropin"],
+      "what_it_measures": "TSH is the signal the pituitary gland sends to the thyroid. Because the pituitary raises the signal when thyroid hormone is low and lowers it when thyroid hormone is high, TSH moves in the opposite direction to thyroid activity, which can be counter-intuitive.",
+      "high_means": "A raised TSH generally suggests an underactive thyroid - the pituitary is pushing harder because thyroid output is low.",
+      "low_means": "A low TSH generally suggests an overactive thyroid - the pituitary has backed off because there is already plenty of thyroid hormone.",
+      "common_causes_high": ["Underactive thyroid, often autoimmune", "Recovery from illness", "Some medicines"],
+      "common_causes_low": ["Overactive thyroid", "Excess thyroid hormone replacement", "Pituitary conditions"],
+      "related_tests": ["Free T4", "Free T3", "Thyroid antibodies"],
+      "urgency_note": "Usually reviewed at a planned appointment, alongside free T4."
+    },
+
+    "bilirubin": {
+      "aliases": ["bilirubin", "total bilirubin", "direct bilirubin", "serum bilirubin"],
+      "what_it_measures": "Bilirubin is a yellow pigment produced when red blood cells are broken down. The liver processes it and clears it into bile, so it is used as one indicator of liver and bile-duct function.",
+      "high_means": "A raised bilirubin can reflect faster red cell breakdown, reduced liver processing, or an obstruction to bile flow. Marked elevation shows as jaundice - yellowing of the eyes and skin.",
+      "low_means": "A low bilirubin is not clinically significant.",
+      "common_causes_high": [
+        "Gilbert's syndrome, a common and entirely harmless inherited variation",
+        "Liver inflammation or disease",
+        "Blockage of the bile ducts, such as by gallstones",
+        "Increased red blood cell breakdown"
+      ],
+      "common_causes_low": [],
+      "related_tests": ["ALT", "AST", "ALP", "Albumin"],
+      "urgency_note": "Jaundice with abdominal pain, fever or dark urine needs prompt medical assessment."
+    },
+
+    "alt": {
+      "aliases": ["alt", "sgpt", "alanine aminotransferase", "ast", "sgot", "aspartate aminotransferase", "liver enzymes"],
+      "what_it_measures": "ALT and AST are enzymes found inside liver cells. When liver cells are irritated or damaged the enzymes leak into the blood, so these are sensitive markers of liver inflammation.",
+      "high_means": "Raised liver enzymes indicate the liver is under some form of stress. Mild elevations are very common and frequently transient; the pattern, the degree and the trend matter more than a single value.",
+      "low_means": "Low values are not clinically significant.",
+      "common_causes_high": [
+        "Fatty liver, often related to weight, diabetes or alcohol",
+        "Alcohol intake",
+        "Viral hepatitis",
+        "Some medicines and supplements",
+        "Recent strenuous exercise, which raises AST in particular"
+      ],
+      "common_causes_low": [],
+      "related_tests": ["Bilirubin", "ALP", "Albumin", "GGT"],
+      "urgency_note": "Markedly raised liver enzymes, or any elevation with jaundice, confusion or severe abdominal pain, needs prompt assessment."
+    },
+
+    "wbc": {
+      "aliases": ["wbc", "white blood cell", "white cell count", "leukocyte count", "tlc", "total leukocyte count"],
+      "what_it_measures": "The white blood cell count measures the cells of the immune system circulating in the blood.",
+      "high_means": "A raised white cell count most often reflects the immune system responding to infection or inflammation. It also rises with physical stress, steroids and smoking.",
+      "low_means": "A low white cell count means fewer immune cells are circulating, which can reduce the ability to fight infection.",
+      "common_causes_high": ["Bacterial infection", "Inflammation", "Physical stress or injury", "Steroid medicines", "Smoking"],
+      "common_causes_low": ["Some viral infections", "Certain medicines", "Vitamin B12 or folate deficiency", "Bone marrow conditions", "Autoimmune conditions"],
+      "related_tests": ["Neutrophils", "Lymphocytes", "CRP", "Hemoglobin", "Platelets"],
+      "urgency_note": "A very low white cell count with fever is a medical emergency. A high count with fever, confusion or feeling very unwell also needs urgent assessment."
+    },
+
+    "platelets": {
+      "aliases": ["platelets", "platelet count", "plt", "thrombocytes"],
+      "what_it_measures": "Platelets are the small cell fragments that clump together to stop bleeding.",
+      "high_means": "A raised platelet count is often a reaction to inflammation, infection, bleeding or iron deficiency, and less commonly reflects a bone marrow condition.",
+      "low_means": "A low platelet count means blood may be slower to clot, which can show as easy bruising, nosebleeds or bleeding gums.",
+      "common_causes_high": ["Inflammation or infection", "Iron deficiency", "Recent bleeding or surgery", "Bone marrow conditions"],
+      "common_causes_low": ["Some viral infections", "Certain medicines", "Liver disease", "Autoimmune conditions", "Bone marrow conditions"],
+      "related_tests": ["Hemoglobin", "WBC"],
+      "urgency_note": "A very low platelet count, or any unexplained bruising or bleeding, needs prompt medical assessment."
+    },
+
+    "crp": {
+      "aliases": ["crp", "c reactive protein", "c-reactive protein"],
+      "what_it_measures": "CRP is a protein the liver releases in response to inflammation anywhere in the body. It rises and falls quickly, which makes it useful for tracking whether inflammation is improving.",
+      "high_means": "A raised CRP indicates active inflammation somewhere. It is deliberately non-specific - it shows that something is going on, not what or where.",
+      "low_means": "A low CRP is normal and suggests no significant active inflammation at the time of the test.",
+      "common_causes_high": ["Bacterial infection", "Injury or recent surgery", "Autoimmune and inflammatory conditions", "Any significant tissue damage"],
+      "common_causes_low": [],
+      "related_tests": ["WBC", "ESR"],
+      "urgency_note": "A markedly raised CRP with fever or feeling very unwell needs prompt assessment."
+    },
+
+    "vitamin d": {
+      "aliases": ["vitamin d", "25 oh vitamin d", "25-hydroxyvitamin d", "vit d"],
+      "what_it_measures": "Vitamin D supports calcium absorption and bone health. It is mostly made in the skin on exposure to sunlight, with a smaller amount from diet.",
+      "high_means": "A high level is uncommon and almost always results from taking high-dose supplements.",
+      "low_means": "Low vitamin D is very common, particularly where there is limited sun exposure, and is associated with bone and muscle symptoms when pronounced.",
+      "common_causes_high": ["Excessive supplementation"],
+      "common_causes_low": ["Limited sunlight exposure", "Darker skin pigmentation", "Covering the skin", "Older age", "Some digestive conditions reducing absorption"],
+      "related_tests": ["Calcium", "Phosphate", "Parathyroid hormone"],
+      "urgency_note": "Normally reviewed at a planned appointment."
+    }
+  }
+}

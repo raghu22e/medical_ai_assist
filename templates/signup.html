@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Sign up — CapMed{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">{% endblock %}
+{% block body %}
+<div class="auth-shell">
+  <div class="auth-side">
+    <div class="brand-mark">
+      {% include "_pulse_icon.html" %}
+      CapMed
+    </div>
+    <div class="pitch">
+      <h1>Your reports, scans, and questions — explained clearly.</h1>
+      <p>Create an account to save your conversation history and get
+        recommendations tailored to your preferred language.</p>
+    </div>
+    <div class="foot-note">AI-assisted educational information — not a substitute for professional medical care.</div>
+  </div>
+  <div class="auth-main">
+    <div class="auth-card">
+      <div class="brand-mark">
+        {% include "_pulse_icon.html" %}
+        CapMed
+      </div>
+      <h2>Create your account</h2>
+      <p class="subhead">Takes less than a minute.</p>
+      <form id="signup-form">
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" autocomplete="new-password" minlength="8" required />
+        </div>
+        <div class="field">
+          <label for="confirm_password">Confirm password</label>
+          <input type="password" id="confirm_password" name="confirm_password" autocomplete="new-password" minlength="8" required />
+        </div>
+        <div class="error-text" id="form-error"></div>
+        <button type="submit" class="btn btn-primary" id="submit-btn">Create account</button>
+      </form>
+      <div class="auth-switch">Already have an account? <a href="{{ url_for('auth.login_page') }}">Log in</a></div>
+    </div>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Log in — CapMed{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">{% endblock %}
+{% block body %}
+<div class="auth-shell">
+  <div class="auth-side">
+    <div class="brand-mark">
+      {% include "_pulse_icon.html" %}
+      CapMed
+    </div>
+    <div class="pitch">
+      <h1>Understand your health, one question at a time.</h1>
+      <p>Ask questions, upload a report or a scan, and get a clear, evidence-grounded
+        explanation in the language you're most comfortable with.</p>
+    </div>
+    <div class="foot-note">AI-assisted educational information — not a substitute for professional medical care.</div>
+  </div>
+  <div class="auth-main">
+    <div class="auth-card">
+      <div class="brand-mark">
+        {% include "_pulse_icon.html" %}
+        CapMed
+      </div>
+      <h2>Welcome back</h2>
+      <p class="subhead">Log in to continue your conversation.</p>
+      <form id="login-form">
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" autocomplete="current-password" required />
+        </div>
+        <div class="error-text" id="form-error"></div>
+        <button type="submit" class="btn btn-primary" id="submit-btn">Log in</button>
+      </form>
+      <div class="auth-switch">New here? <a href="{{ url_for('auth.signup_page') }}">Create an account</a></div>
+    </div>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}

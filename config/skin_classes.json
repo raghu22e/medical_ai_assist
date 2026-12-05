@@ -1,0 +1,12 @@
+{
+  "_comment": "VERIFIED - supplied by the project owner from the training code on 2026-09-23. Index order must match the label encoding used when models/SKin.pkl was trained. Three of these (indices 6, 7, 8) are skin cancers, so knowledge/conditions.json gives them urgency levels above routine.",
+  "0": "Acne",
+  "1": "Atopic Dermatitis",
+  "2": "Psoriasis",
+  "3": "Rosacea",
+  "4": "Urticaria",
+  "5": "Fungal Infections",
+  "6": "Basal Cell Carcinoma",
+  "7": "Squamous Cell Carcinoma",
+  "8": "Melanoma"
+}

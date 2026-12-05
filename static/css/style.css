@@ -1,0 +1,206 @@
+/* ==========================================================
+   Design tokens — CapMed (a calm, clinical, trustworthy tone)
+   ========================================================== */
+:root {
+  --ink: #16241F;
+  --ink-soft: #4B5D56;
+  --ink-faint: #7C8F88;
+  --paper: #F4F7F5;
+  --surface: #FFFFFF;
+  --surface-sunken: #F0F4F2;
+  --line: #DCE6E2;
+  --line-soft: #E9F0ED;
+
+  --teal-900: #0F3D3E;
+  --teal-700: #1E5B57;
+  --teal-500: #2E7D6B;
+  --teal-300: #7FB8A6;
+  --teal-100: #E4F0EC;
+  --teal-50: #F2F8F6;
+
+  --gold-600: #A9782E;
+  --gold-500: #C69749;
+  --gold-100: #F7EEDD;
+
+  --red-600: #B4443A;
+  --red-100: #F9E6E3;
+
+  --slate-600: #5E6E6A;
+  --slate-100: #EDF1F0;
+
+  /* Applicability status colours — used by the model results table.
+     These must stay visually distinct: they are the difference between
+     "this model was built for this image" and "this number is noise". */
+  --status-applicable-fg: #1E5B57;
+  --status-applicable-bg: #E4F0EC;
+  --status-experimental-fg: #8A6220;
+  --status-experimental-bg: #F7EEDD;
+  --status-unavailable-fg: #5E6E6A;
+  --status-unavailable-bg: #EDF1F0;
+
+  --font-display: "Source Serif 4", Georgia, serif;
+  --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --shadow-xs: 0 1px 2px rgba(15, 61, 62, 0.06);
+  --shadow-card: 0 1px 2px rgba(15, 61, 62, 0.06), 0 8px 24px rgba(15, 61, 62, 0.05);
+  --shadow-float: 0 2px 6px rgba(15, 61, 62, 0.08), 0 18px 44px rgba(15, 61, 62, 0.10);
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+
+/* The `hidden` attribute must win over any `display` a component sets on
+   itself, otherwise a hidden flex/grid container still shows. */
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; margin: 0; }
+
+a { color: var(--teal-700); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--teal-500); }
+
+button { font-family: var(--font-body); cursor: pointer; }
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--teal-500);
+  outline-offset: 2px;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 12px 20px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: background 0.16s var(--ease), transform 0.06s var(--ease), box-shadow 0.16s var(--ease);
+}
+
+.btn-primary {
+  background: var(--teal-900);
+  color: #fff;
+  box-shadow: var(--shadow-xs);
+}
+.btn-primary:hover:not(:disabled) { background: var(--teal-700); }
+.btn-primary:active:not(:disabled) { transform: translateY(1px); }
+.btn-primary:disabled { background: #A9BCB7; cursor: not-allowed; box-shadow: none; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--teal-900);
+  border: 1px solid var(--line);
+}
+.btn-ghost:hover { background: var(--teal-100); border-color: var(--teal-300); }
+
+.btn-sm { padding: 8px 14px; font-size: 0.85rem; }
+
+/* ---------- Form fields ---------- */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.field label { font-size: 0.85rem; color: var(--ink-soft); font-weight: 500; }
+.field input, .field select {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  font-size: 0.95rem;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body);
+  transition: border-color 0.16s var(--ease), box-shadow 0.16s var(--ease);
+}
+.field input:focus, .field select:focus {
+  border-color: var(--teal-500);
+  box-shadow: 0 0 0 3px var(--teal-100);
+}
+
+.error-text {
+  color: var(--red-600);
+  font-size: 0.85rem;
+  min-height: 1.2em;
+}
+
+/* ---------- Brand ---------- */
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--teal-900);
+  letter-spacing: -0.01em;
+}
+.brand-mark svg { flex-shrink: 0; }
+
+/* ---------- Shared status pills ---------- */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.pill-applicable { color: var(--status-applicable-fg); background: var(--status-applicable-bg); }
+.pill-experimental { color: var(--status-experimental-fg); background: var(--status-experimental-bg); }
+.pill-unavailable { color: var(--status-unavailable-fg); background: var(--status-unavailable-bg); }
+
+/* ---------- Standalone error page ---------- */
+
+.error-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 40px 24px;
+  text-align: center;
+}
+.error-page .code {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  color: var(--teal-300);
+  line-height: 1;
+}
+.error-page h1 { font-size: 1.5rem; }
+.error-page p { color: var(--ink-soft); max-width: 420px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

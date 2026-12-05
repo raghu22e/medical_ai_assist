@@ -1,0 +1,64 @@
+{
+  "_readme": "Declarative model registry. To add a model: drop the file in models/ and add an entry here - no Python changes needed. 'used_for' is the modality category the model belongs to (eye_image / skin_image / brain_image). Set 'enabled': false to keep a slot wired up in the UI while its weights file is missing.",
+
+  "_format_note": "'format' is 'keras' (.h5/.keras) or 'sklearn' (.pkl/.joblib). An sklearn model does NOT take a raw image - it takes a fixed-length feature vector, so it also needs 'feature_extractor' naming the pretrained CNN that produced those features at training time. See services/model_service.py FEATURE_EXTRACTORS.",
+
+  "_no_report_model": "There is intentionally no report/document model here. Uploaded medical reports are processed by OCR + rule-based text extraction only - never by a classifier. Do not add a 'report_image' entry.",
+
+  "models": [
+    {
+      "id": "eye_model",
+      "enabled": true,
+      "label": "Eye Model",
+      "format": "keras",
+      "path": "models/eye.h5",
+      "classes_path": "config/eye_classes.json",
+      "input_size": [224, 224],
+      "preprocessing": "rescale_0_1",
+      "used_for": "eye_image",
+      "labels_verified": false,
+      "description": "Eye disease classifier. Verified against the file: Keras 3 Sequential, input 224x224x3, output Dense(4, softmax)."
+    },
+    {
+      "id": "skin_model",
+      "enabled": true,
+      "label": "Skin Model",
+      "format": "sklearn",
+      "path": "models/SKin.pkl",
+      "classes_path": "config/skin_classes.json",
+      "input_size": [224, 224],
+      "feature_extractor": "efficientnet_b0",
+      "used_for": "skin_image",
+      "labels_verified": false,
+      "description": "Skin disease classifier. Verified against the file: sklearn SVC(C=10, probability=True), n_features_in_=1280, 9 integer classes. Features come from EfficientNetB0 global-average-pooling (1280-dim). Class names supplied by the project owner and recorded in config/skin_classes.json."
+    },
+    {
+      "id": "brain_model",
+      "enabled": true,
+      "label": "Brain Model",
+      "format": "keras",
+      "path": "models/brain_model.h5",
+      "classes_path": "config/brain_classes.json",
+      "input_size": [224, 224],
+      "preprocessing": "vgg16",
+      "used_for": "brain_image",
+      "labels_verified": true,
+      "description": "Brain tumour classifier. Verified against the file: Keras 3 Sequential, VGG16 backbone + GlobalAveragePooling + Dense(128) + Dense(64) + Dense(4, softmax), categorical_crossentropy, input 224x224x3. Class order supplied by the project owner (see config/brain_classes.json) and is deliberately NOT alphabetical."
+    },
+    {
+      "id": "pneumonia_model",
+      "enabled": true,
+      "label": "Chest X-ray Model",
+      "format": "keras",
+      "path": "models/pneumonia_model.h5",
+      "classes_path": "config/pneumonia_classes.json",
+      "input_size": [224, 224],
+      "preprocessing": "vgg16",
+      "output": "binary_sigmoid",
+      "binary_threshold": 0.5,
+      "used_for": "chest_xray",
+      "labels_verified": true,
+      "description": "Pneumonia detector for chest X-rays. Verified against the file: Keras 3 Sequential, VGG16 backbone + Flatten + Dense(128) + Dense(1, SIGMOID), binary_crossentropy, input 224x224x3. A single sigmoid output is NOT a softmax vector - see 'output': 'binary_sigmoid' and services/model_service.py::_predict_keras()."
+    }
+  ]
+}

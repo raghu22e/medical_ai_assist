@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Choose your language — CapMed{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">{% endblock %}
+{% block body %}
+<div class="auth-shell">
+  <div class="auth-side">
+    <div class="brand-mark">
+      {% include "_pulse_icon.html" %}
+      CapMed
+    </div>
+    <div class="pitch">
+      <h1>One more thing before we start.</h1>
+      <p>Choose the language you're most comfortable reading and watching
+        videos in. You can change this anytime from your profile.</p>
+    </div>
+    <div class="foot-note">AI-assisted educational information — not a substitute for professional medical care.</div>
+  </div>
+  <div class="auth-main">
+    <div class="auth-card">
+      <div class="brand-mark">
+        {% include "_pulse_icon.html" %}
+        CapMed
+      </div>
+      <h2>Preferred language</h2>
+      <p class="subhead">Responses, explanations, and video recommendations will use this language.</p>
+      <form id="language-form">
+        <div class="field">
+          <label for="language">Language</label>
+          <select id="language" name="language" required>
+            <option value="English">English</option>
+            <option value="Telugu">తెలుగు (Telugu)</option>
+            <option value="Tamil">தமிழ் (Tamil)</option>
+          </select>
+        </div>
+        <div class="error-text" id="form-error"></div>
+        <button type="submit" class="btn btn-primary" id="submit-btn">Continue to chat</button>
+      </form>
+    </div>
+  </div>
+</div>
+<script>
+  document.getElementById("language-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const errorEl = document.getElementById("form-error");
+    const btn = document.getElementById("submit-btn");
+    btn.disabled = true;
+    btn.textContent = "Saving...";
+    try {
+      const res = await fetch("/api/user/profile", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({ preferred_language: document.getElementById("language").value }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        errorEl.textContent = (data.error && data.error.message) || "Could not save your preference.";
+        btn.disabled = false;
+        btn.textContent = "Continue to chat";
+        return;
+      }
+      window.location.href = "/chat";
+    } catch (err) {
+      errorEl.textContent = "Network error. Please try again.";
+      btn.disabled = false;
+      btn.textContent = "Continue to chat";
+    }
+  });
+</script>
+{% endblock %}

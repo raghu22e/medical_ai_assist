@@ -1,0 +1,5 @@
+{
+  "_comment": "For models/pneumonia_model.h5, which has a SINGLE sigmoid output rather than a softmax vector. With one output the value is the probability of class 1, so index 0 is what a low score means and index 1 is what a high score means. Order follows the Kaggle chest-xray-pneumonia convention {'NORMAL': 0, 'PNEUMONIA': 1}, confirmed from the owner's training notebook output. See 'binary_threshold' in config/models_config.json.",
+  "0": "Normal Chest X-ray",
+  "1": "Pneumonia"
+}

@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}{{ t['app.name'] }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">{% endblock %}
+{% block body %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand-mark sidebar-brand">
+      {% include "_pulse_icon.html" %}
+      {{ t['app.name'] }}
+    </div>
+
+    <button class="btn new-chat-btn" id="new-chat-btn" data-i18n="nav.new_conversation">{{ t['nav.new_conversation'] }}</button>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label" data-i18n="nav.models">{{ t['nav.models'] }}</div>
+      <div class="model-status" id="model-status">
+        <div class="history-empty" data-i18n="nav.checking">{{ t['nav.checking'] }}</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section grow">
+      <div class="sidebar-label" data-i18n="nav.chats">{{ t['nav.chats'] }}</div>
+      <div id="conversation-list" class="history-list">
+        <div class="history-empty" data-i18n="nav.chats_empty">{{ t['nav.chats_empty'] }}</div>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <label class="lang-select-wrap">
+        <span data-i18n="nav.language">{{ t['nav.language'] }}</span>
+        <select id="language-switch">
+          {% for option in languages %}
+            <option value="{{ option.name }}" {% if option.name == lang %}selected{% endif %}>
+              {%- if option.code == 'te' -%}తెలుగు
+              {%- elif option.code == 'ta' -%}தமிழ்
+              {%- else -%}English{%- endif -%}
+            </option>
+          {% endfor %}
+        </select>
+      </label>
+      <a class="logout-link" href="{{ url_for('auth.logout') }}" data-i18n="nav.logout">{{ t['nav.logout'] }}</a>
+    </div>
+  </aside>
+
+  <main class="chat-main">
+    <div class="chat-scroll" id="chat-scroll">
+      <div class="chat-inner">
+        <div class="welcome-card" id="welcome-card">
+          <h2 data-i18n="welcome.title">{{ t['welcome.title'] }}</h2>
+          <p data-i18n="welcome.body">{{ t['welcome.body'] }}</p>
+
+          <div class="welcome-hints">
+            <div class="hint-card">
+              <div class="hint-title" data-i18n="welcome.card1.title">{{ t['welcome.card1.title'] }}</div>
+              <p data-i18n="welcome.card1.body">{{ t['welcome.card1.body'] }}</p>
+            </div>
+            <div class="hint-card">
+              <div class="hint-title" data-i18n="welcome.card2.title">{{ t['welcome.card2.title'] }}</div>
+              <p data-i18n="welcome.card2.body">{{ t['welcome.card2.body'] }}</p>
+            </div>
+            <div class="hint-card">
+              <div class="hint-title" data-i18n="welcome.card3.title">{{ t['welcome.card3.title'] }}</div>
+              <p data-i18n="welcome.card3.body">{{ t['welcome.card3.body'] }}</p>
+            </div>
+          </div>
+        </div>
+        <div id="messages"></div>
+      </div>
+    </div>
+
+    <form id="composer" class="composer">
+      <div class="composer-inner">
+        <!-- Shown once a file is attached. Only ONE question is asked here;
+             which kind of medical image it is gets detected server-side. -->
+        <div id="attachment-panel" class="attachment-panel" hidden>
+          <img id="attachment-thumb" class="attachment-thumb" alt="" />
+          <div class="attachment-body">
+            <div class="attachment-name" id="attachment-name"></div>
+
+            <div class="attachment-question" data-i18n="attachment.question">{{ t['attachment.question'] }}</div>
+            <div class="mode-choices" role="group">
+              <button type="button" class="mode-choice" data-mode="image" aria-pressed="false"
+                      data-i18n="attachment.medical_image">{{ t['attachment.medical_image'] }}</button>
+              <button type="button" class="mode-choice" data-mode="report" aria-pressed="false" id="mode-report"
+                      data-i18n="attachment.medical_report">{{ t['attachment.medical_report'] }}</button>
+            </div>
+
+            <div class="modality-note" id="modality-note" hidden
+                 data-i18n="attachment.auto_note">{{ t['attachment.auto_note'] }}</div>
+          </div>
+          <button type="button" id="attachment-remove" class="attachment-remove"
+                  data-i18n-aria="attachment.remove"
+                  aria-label="{{ t['attachment.remove'] }}">&times;</button>
+        </div>
+
+        <div class="composer-row">
+          <label class="upload-btn" for="file-input" data-i18n-title="composer.attach" title="{{ t['composer.attach'] }}">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M10 3V13M10 3L6 7M10 3L14 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M3 14V15.5C3 16.3284 3.67157 17 4.5 17H15.5C16.3284 17 17 16.3284 17 15.5V14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </label>
+          <input type="file" id="file-input" accept=".png,.jpg,.jpeg,.webp,.bmp,.tiff,image/*" hidden />
+          <textarea id="message-input" rows="1"
+                    data-i18n-placeholder="composer.placeholder"
+                    placeholder="{{ t['composer.placeholder'] }}"></textarea>
+          <button type="submit" class="btn btn-primary send-btn" id="send-btn"
+                  data-i18n="composer.send">{{ t['composer.send'] }}</button>
+        </div>
+
+        <div class="composer-note" data-i18n="composer.note">{{ t['composer.note'] }}</div>
+      </div>
+    </form>
+  </main>
+</div>
+<script>
+  // Rendered server-side so the first paint is already translated.
+  window.SahayakI18n = {{ t | tojson }};
+  window.SahayakLanguage = {{ lang | tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/i18n.js') }}"></script>
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+<script src="{{ url_for('static', filename='js/youtube.js') }}"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

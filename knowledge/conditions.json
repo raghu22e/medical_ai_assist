@@ -1,0 +1,588 @@
+{
+  "_readme": "Patient-education information for the classes this project's models can output. Everything here is general background, deliberately written at the level of a reputable public health leaflet. It NEVER contains medicines, doses, or treatment instructions - the app must not prescribe. Keys are matched case-insensitively against a model's predicted class name, with 'aliases' covering alternative spellings. To support a new model class, add an entry whose key matches the label in the corresponding config/*_classes.json.",
+
+  "_schema": {
+    "what_it_is": "One or two plain sentences defining the condition.",
+    "why_it_happens": "General mechanism and the usual contributing factors.",
+    "risk_factors": "Things that make it more likely, in general populations.",
+    "common_symptoms": "What people typically notice, if anything.",
+    "what_happens_next": "The kind of assessment a clinician would normally do. Never a treatment plan.",
+    "urgency": "routine | prompt | urgent - how quickly review is usually advised.",
+    "urgency_note": "Plain explanation of the urgency.",
+    "questions_for_clinician": "Useful questions the person could ask.",
+    "source_note": "Where this general framing comes from."
+  },
+
+  "conditions": {
+    "cataract": {
+      "aliases": ["cataracts", "cataract eye", "nuclear cataract"],
+      "modality": "eye_image",
+      "what_it_is": "A cataract is a clouding of the eye's natural lens. The lens sits behind the pupil and normally focuses light onto the retina; when it becomes cloudy, less light gets through and vision becomes progressively blurred.",
+      "why_it_happens": "The lens is made largely of water and protein arranged in a very regular pattern that keeps it transparent. Over time those proteins can clump together and scatter light instead of transmitting it. This is most often a gradual age-related change rather than an injury or infection.",
+      "risk_factors": [
+        "Increasing age, which is by far the most common factor",
+        "Diabetes, particularly when blood glucose has been high over long periods",
+        "Long-term exposure to ultraviolet light without eye protection",
+        "Smoking and heavy alcohol use",
+        "Previous eye injury, eye surgery, or long-term steroid use",
+        "A family history of cataract developing early"
+      ],
+      "common_symptoms": [
+        "Vision that becomes gradually cloudy, blurred or dim",
+        "Colours appearing faded or yellowed",
+        "Glare and haloes around lights, often worse when driving at night",
+        "Needing brighter light to read",
+        "Frequent changes in spectacle prescription"
+      ],
+      "what_happens_next": "An optometrist or ophthalmologist would normally confirm this with a slit-lamp examination and a vision test. Cataract is a well-understood and very commonly managed condition, and the eye specialist would discuss the options and timing appropriate to how much it is affecting daily life.",
+      "urgency": "routine",
+      "urgency_note": "Cataract usually develops slowly over months or years, so this normally warrants a planned eye appointment rather than emergency care. Sudden vision loss is a different matter and needs same-day attention.",
+      "questions_for_clinician": [
+        "How advanced is the clouding in each eye?",
+        "Is this affecting my vision enough to need treatment now, or should we monitor it?",
+        "Is anything else contributing, such as my blood sugar control?",
+        "Am I still safe to drive?"
+      ],
+      "source_note": "General patient-education description consistent with public ophthalmology guidance."
+    },
+
+    "diabetic retinopathy": {
+      "aliases": ["diabetic retinopathy", "retinopathy", "diabetic_retinopathy", "dr"],
+      "modality": "eye_image",
+      "what_it_is": "Diabetic retinopathy is damage to the small blood vessels of the retina, the light-sensitive layer at the back of the eye. It is a complication of diabetes and is detected by examining or photographing the retina.",
+      "why_it_happens": "Persistently raised blood glucose weakens the walls of the tiny retinal capillaries. They can leak fluid or blood, become blocked, and in later stages the retina responds by growing fragile new vessels. Because the retina is one of the few places where small blood vessels can be seen directly, these changes are often visible before a person notices any symptoms.",
+      "risk_factors": [
+        "Duration of diabetes - the longer someone has had it, the higher the likelihood",
+        "Blood glucose control over time, often tracked as HbA1c",
+        "High blood pressure",
+        "Raised cholesterol",
+        "Kidney disease",
+        "Pregnancy in someone with pre-existing diabetes",
+        "Smoking"
+      ],
+      "common_symptoms": [
+        "Often none at all in the early stages, which is why screening matters",
+        "Gradually blurred or fluctuating vision",
+        "Dark floaters or shapes drifting across the field of view",
+        "Difficulty seeing at night",
+        "Patches of missing or shadowed vision in more advanced disease"
+      ],
+      "what_happens_next": "This is normally confirmed by an eye specialist with a dilated retinal examination, often with retinal photography or an OCT scan to assess whether the central retina is affected. Assessment usually looks at diabetes control alongside the eye findings, because the two are closely linked.",
+      "urgency": "prompt",
+      "urgency_note": "Retinopathy identified on a screening image usually needs a specialist eye appointment within weeks rather than months, because earlier stages are much more manageable than later ones. Sudden vision loss, a sudden shower of floaters, or a curtain across the vision needs same-day emergency eye care.",
+      "questions_for_clinician": [
+        "What stage of retinopathy is this, and is the central part of my retina involved?",
+        "How often should my eyes be screened from now on?",
+        "What should my blood glucose and blood pressure targets be?",
+        "What changes in my vision should make me seek urgent help?"
+      ],
+      "source_note": "General patient-education description consistent with public diabetic eye screening guidance."
+    },
+
+    "glaucoma": {
+      "aliases": ["glaucoma", "open angle glaucoma", "ocular hypertension"],
+      "modality": "eye_image",
+      "what_it_is": "Glaucoma is a group of conditions in which the optic nerve - the cable carrying visual information from the eye to the brain - becomes damaged. On a retinal photograph it is often suspected from the appearance of the optic disc.",
+      "why_it_happens": "In most cases the pressure inside the eye is higher than that particular optic nerve can tolerate, and nerve fibres are gradually lost. Pressure builds when the fluid the eye continuously produces does not drain away freely enough. Some people develop the same nerve damage at pressures that would be considered normal, so pressure is only part of the picture.",
+      "risk_factors": [
+        "Increasing age",
+        "A close relative with glaucoma",
+        "Raised pressure inside the eye",
+        "Short-sightedness, and in some types long-sightedness",
+        "African or Caribbean ancestry for open-angle glaucoma, and East Asian ancestry for angle-closure",
+        "Diabetes",
+        "Long-term steroid use",
+        "Previous eye injury"
+      ],
+      "common_symptoms": [
+        "Usually none in the early stages - the common form is painless and gradual",
+        "Loss of peripheral vision first, which the brain often compensates for so it goes unnoticed",
+        "In advanced disease, a narrowing 'tunnel' field of view",
+        "In the much rarer acute angle-closure form: sudden severe eye pain, headache, nausea, blurred vision and haloes - this is an emergency"
+      ],
+      "what_happens_next": "An eye specialist would normally measure the pressure inside the eye, examine the optic nerve directly, and perform a visual field test to map any loss. Imaging of the nerve fibre layer is often used to establish a baseline that future visits are compared against.",
+      "urgency": "prompt",
+      "urgency_note": "Vision already lost to glaucoma does not come back, so a suspected finding warrants a proper eye assessment without long delay. Sudden severe eye pain with haloes, nausea and blurred vision is a medical emergency and needs immediate care.",
+      "questions_for_clinician": [
+        "What is the pressure in my eyes, and how does my optic disc look?",
+        "Do I have actual field loss, or is this being monitored as a suspicion?",
+        "How often do I need to be checked?",
+        "Should my immediate family be screened?"
+      ],
+      "source_note": "General patient-education description consistent with public ophthalmology guidance."
+    },
+
+    "normal": {
+      "aliases": ["normal", "no finding", "healthy", "no dr", "negative"],
+      "modality": "any",
+      "what_it_is": "The model did not identify features of the specific conditions it was trained to recognise.",
+      "why_it_happens": "A 'normal' result means the image did not match the abnormal patterns in the model's training data. It is not the same as a clinician confirming that the eye, skin or scan is healthy - the model can only comment on the handful of categories it was trained on, and it cannot see anything outside the frame.",
+      "risk_factors": [],
+      "common_symptoms": [],
+      "what_happens_next": "If you have symptoms, a normal automated result should not stop you getting them assessed. Screening intervals recommended for your age and medical history still apply.",
+      "urgency": "routine",
+      "urgency_note": "No urgency is implied by this result, but it also does not rule anything out.",
+      "questions_for_clinician": [
+        "Given my symptoms, is any further examination worthwhile?",
+        "When is my next routine screening due?"
+      ],
+      "source_note": "Framing note, not a medical finding."
+    },
+
+    "no tumor": {
+      "aliases": ["no tumor", "no tumour", "notumor", "no_tumor", "none"],
+      "modality": "brain_image",
+      "what_it_is": "The model did not identify the tumour types it was trained to recognise in this scan.",
+      "why_it_happens": "The model compares the scan against the categories in its training set. A negative result means none of those patterns matched strongly - it does not mean a radiologist has cleared the scan, and the model cannot comment on anything it was never trained to see, such as stroke, bleeding, infection or inflammation.",
+      "risk_factors": [],
+      "common_symptoms": [],
+      "what_happens_next": "Brain imaging is always reported by a radiologist. That report, read alongside your symptoms, is what actually matters.",
+      "urgency": "routine",
+      "urgency_note": "No urgency is implied by this result, but it rules nothing out. Symptoms such as sudden severe headache, weakness, confusion or seizure need emergency care regardless of any automated output.",
+      "questions_for_clinician": [
+        "What did the radiologist's report say?",
+        "Does this scan explain my symptoms?",
+        "Is any further imaging or follow-up planned?"
+      ],
+      "source_note": "Framing note, not a medical finding."
+    },
+
+    "glioma tumor": {
+      "aliases": ["glioma", "glioma tumor", "glioma tumour", "glioma_tumor"],
+      "modality": "brain_image",
+      "what_it_is": "Glioma is a general term for a tumour arising from glial cells - the supporting cells of the brain and spinal cord, rather than the nerve cells themselves. Gliomas vary enormously, from very slow-growing to aggressive.",
+      "why_it_happens": "Gliomas develop when glial cells acquire genetic changes that let them divide without the normal controls. In the great majority of cases there is no identifiable external cause, and nothing the person did caused it. Only a small proportion are linked to previous therapeutic radiation to the head or to rare inherited syndromes.",
+      "risk_factors": [
+        "Increasing age for most subtypes",
+        "Previous radiotherapy to the head",
+        "Certain rare inherited conditions, such as neurofibromatosis or Li-Fraumeni syndrome",
+        "No established link to mobile phone use, diet or injury"
+      ],
+      "common_symptoms": [
+        "Headaches that are new, persistent, or worse in the morning or on coughing",
+        "Seizures, sometimes as the very first sign",
+        "Weakness, numbness or coordination problems on one side",
+        "Changes in speech, vision, memory, personality or behaviour",
+        "Nausea and vomiting"
+      ],
+      "what_happens_next": "Any suspected brain tumour is assessed by a specialist team. This normally means a radiologist formally reporting the scan, often further MRI sequences with contrast, and review by a neurosurgical or neuro-oncology team. The type and grade cannot be established from an image alone - tissue examination is usually required.",
+      "urgency": "urgent",
+      "urgency_note": "A suspected brain tumour on imaging needs prompt specialist assessment, and the scan must be formally reported by a radiologist. Sudden severe headache, new seizure, confusion, or weakness needs emergency care immediately.",
+      "questions_for_clinician": [
+        "What did the radiologist's formal report say about this scan?",
+        "What further imaging or tests are needed to know what this is?",
+        "Who is the specialist team looking after this, and when will I see them?",
+        "What symptoms should prompt me to seek emergency care in the meantime?"
+      ],
+      "source_note": "General patient-education description consistent with public neuro-oncology information."
+    },
+
+    "meningioma tumor": {
+      "aliases": ["meningioma", "meningioma tumor", "meningioma tumour", "meningioma_tumor"],
+      "modality": "brain_image",
+      "what_it_is": "A meningioma arises from the meninges, the protective membranes covering the brain and spinal cord, rather than from brain tissue itself. The large majority are slow-growing and non-cancerous.",
+      "why_it_happens": "Cells in the meninges acquire changes that allow slow, steady growth. Because they grow outside the brain and push on it rather than invading it, small meningiomas frequently cause no symptoms at all and are sometimes found incidentally on a scan done for another reason.",
+      "risk_factors": [
+        "Increasing age",
+        "Being female - meningiomas are appreciably more common in women",
+        "Previous radiotherapy to the head",
+        "Neurofibromatosis type 2"
+      ],
+      "common_symptoms": [
+        "Frequently none, especially when small",
+        "Headaches",
+        "Seizures",
+        "Gradual weakness, visual changes or hearing changes depending on location",
+        "Changes in memory or personality when the frontal region is involved"
+      ],
+      "what_happens_next": "A radiologist reports the scan formally, and a neurosurgical team reviews it. Many meningiomas that cause no symptoms are simply monitored with repeat scans over time rather than treated immediately; the right approach depends on size, location and whether it is causing any effect.",
+      "urgency": "urgent",
+      "urgency_note": "Any suspected intracranial mass needs prompt specialist review and a formal radiology report, even though many meningiomas turn out to be slow-growing and are managed by monitoring. New seizures, sudden severe headache or new weakness needs emergency care.",
+      "questions_for_clinician": [
+        "What did the radiologist's formal report say?",
+        "Where exactly is it, and what size?",
+        "Is monitoring appropriate here, or is intervention being considered?",
+        "How often will this be re-scanned?"
+      ],
+      "source_note": "General patient-education description consistent with public neurosurgical information."
+    },
+
+    "pneumonia": {
+      "aliases": ["pneumonia", "chest infection", "lung infection", "consolidation"],
+      "modality": "chest_xray",
+      "what_it_is": "Pneumonia is an infection of the lung tissue itself. The tiny air sacs at the end of the airways fill with fluid and inflammatory cells instead of air, which is what makes it visible on a chest X-ray as a whiter, denser area where clear dark lung should be.",
+      "why_it_happens": "An organism - most often a bacterium or a virus - reaches the lower airways and establishes an infection that the immune system then floods with fluid and white cells. Because those air sacs are where oxygen crosses into the blood, filling them is what produces the breathlessness and low oxygen levels, not the cough itself. It often follows a cold or flu that has moved down from the upper airways.",
+      "risk_factors": [
+        "Being very young or over 65",
+        "Smoking, which damages the airways' clearance mechanisms",
+        "Long-term lung conditions such as COPD or asthma",
+        "A weakened immune system, including from diabetes, chemotherapy or HIV",
+        "Recent viral infection such as influenza or COVID-19",
+        "Heart, liver or kidney disease",
+        "Difficulty swallowing, which allows food or fluid into the lungs",
+        "Hospital admission, particularly with ventilation"
+      ],
+      "common_symptoms": [
+        "Cough, often producing green, yellow or blood-streaked phlegm",
+        "Fever, sweating and shivering",
+        "Breathlessness, including at rest in more severe cases",
+        "Chest pain that is sharper on breathing in or coughing",
+        "Rapid breathing and a fast heartbeat",
+        "Fatigue and loss of appetite",
+        "In older adults, confusion may be the most prominent sign, sometimes without fever"
+      ],
+      "what_happens_next": "A chest X-ray is only one part of the assessment. A clinician would listen to the chest, measure oxygen saturation, temperature, pulse and breathing rate, and often take blood tests - severity scoring drives whether someone is managed at home or in hospital, and no image can establish that on its own. The X-ray also cannot say which organism is responsible.",
+      "urgency": "urgent",
+      "urgency_note": "URGENT. Suspected pneumonia needs to be assessed by a doctor the same day, because severity is judged clinically and can change quickly. Seek emergency care immediately for difficulty breathing at rest, blue-tinged lips or face, chest pain, confusion or drowsiness, or an inability to keep fluids down. Note that this result comes from an automated image classifier, not a radiologist's report.",
+      "questions_for_clinician": [
+        "What did the radiologist's formal report say about this film?",
+        "How severe is this, and should it be managed at home or in hospital?",
+        "What is my oxygen level?",
+        "What symptoms should make me seek emergency care, and when should a repeat X-ray be done?"
+      ],
+      "source_note": "General patient-education description consistent with public respiratory medicine guidance."
+    },
+
+    "normal chest x-ray": {
+      "aliases": ["normal chest x-ray", "normal chest xray", "normal chest", "clear chest"],
+      "modality": "chest_xray",
+      "what_it_is": "The model did not find the pattern of consolidation it was trained to associate with pneumonia on this chest X-ray.",
+      "why_it_happens": "This model was trained on one distinction only - chest films with pneumonia versus those without. A 'normal' result means this image did not match its pneumonia pattern. It is not a radiologist clearing the film, and the model cannot comment on anything outside that single question: it says nothing about tuberculosis, tumours, heart size, collapsed lung, fractures or fluid around the lung.",
+      "risk_factors": [],
+      "common_symptoms": [],
+      "what_happens_next": "Every clinical chest X-ray is reported by a radiologist, and that report read alongside your symptoms is what actually matters. Early pneumonia can also be present before it becomes visible on a film, so a normal-looking X-ray does not rule it out in someone who is unwell.",
+      "urgency": "routine",
+      "urgency_note": "No urgency is implied by this result, but it rules very little out. If you are breathless, feverish or unwell, seek medical assessment regardless of what this says.",
+      "questions_for_clinician": [
+        "What did the radiologist's report say?",
+        "Does this X-ray explain my symptoms, or should we look further?",
+        "Do I need a repeat film if I do not improve?"
+      ],
+      "source_note": "Framing note, not a medical finding."
+    },
+
+    "acne": {
+      "aliases": ["acne", "acne vulgaris", "pimples", "spots"],
+      "modality": "skin_image",
+      "what_it_is": "Acne is a very common skin condition in which hair follicles become blocked by oil and dead skin cells, producing blackheads, whiteheads, inflamed spots and sometimes deeper, tender lumps.",
+      "why_it_happens": "Glands in the skin produce sebum, an oil that normally drains out through the follicle. Hormonal changes increase that production and also make the lining of the follicle stickier, so it plugs up. A skin bacterium called Cutibacterium acnes then multiplies in the trapped oil and triggers inflammation, which is what makes a spot red and sore. It is not caused by poor hygiene, and scrubbing harder generally makes it worse.",
+      "risk_factors": [
+        "Adolescence and the hormonal changes that come with it, though adults get it too",
+        "Hormonal fluctuations, including around periods, pregnancy and PCOS",
+        "A family history of acne",
+        "Some medicines, including steroids and certain hormonal treatments",
+        "Occlusive cosmetics, helmets, or anything that traps sweat against the skin",
+        "Friction or picking, which drives inflammation deeper and increases scarring"
+      ],
+      "common_symptoms": [
+        "Blackheads and whiteheads, most often on the face, chest and upper back",
+        "Red, inflamed spots that may be tender",
+        "Deeper painful nodules or cysts in more severe cases",
+        "Marks or scars left behind after spots settle",
+        "Oily skin"
+      ],
+      "what_happens_next": "Acne is diagnosed by looking at the skin; no test is usually needed. A clinician would assess how severe it is and whether it is leaving scars, since that influences how actively it is managed. Where there are signs of an underlying hormonal cause, they may investigate that too.",
+      "urgency": "routine",
+      "urgency_note": "Acne is not dangerous, but it is worth reviewing rather than enduring, particularly if spots are deep and painful or are leaving scars - scarring is much easier to prevent than to treat.",
+      "questions_for_clinician": [
+        "How severe is my acne, and is it the type that scars?",
+        "Could anything I am taking or using be contributing?",
+        "How long should I expect to wait before judging whether something is working?",
+        "Should anything about my skincare routine change?"
+      ],
+      "source_note": "General patient-education description consistent with public dermatology guidance."
+    },
+
+    "atopic dermatitis": {
+      "aliases": ["atopic dermatitis", "eczema", "atopic eczema", "dermatitis"],
+      "modality": "skin_image",
+      "what_it_is": "Atopic dermatitis, usually called eczema, is a long-term condition in which the skin becomes dry, itchy and inflamed, typically in flare-ups separated by better periods.",
+      "why_it_happens": "Two things go wrong together. The skin barrier - the layer that holds water in and keeps irritants out - does not work as well as it should, often for genetic reasons, so the skin dries out and lets irritants through. The immune system then over-reacts to those irritants, causing inflammation and itch. Scratching damages the barrier further, which is why the itch-scratch cycle is so hard to break.",
+      "risk_factors": [
+        "A personal or family history of eczema, asthma or hay fever",
+        "Starting in early childhood, though it can begin at any age",
+        "Dry or cold environments, and low humidity",
+        "Soaps, detergents, fragrances and other irritants",
+        "Stress, which does not cause it but commonly triggers flares",
+        "Heat and sweating"
+      ],
+      "common_symptoms": [
+        "Itch, which is usually the dominant and most distressing symptom",
+        "Dry, scaly or cracked skin",
+        "Red or darker inflamed patches, often in elbow and knee creases, hands, neck and face",
+        "Thickened, leathery skin in areas scratched over a long period",
+        "Weeping or crusting if an area becomes infected"
+      ],
+      "what_happens_next": "Eczema is diagnosed clinically. A clinician would look at the pattern and distribution, ask about triggers and family history, and check whether any area has become infected. Patch testing is sometimes used where a contact allergy is suspected.",
+      "urgency": "routine",
+      "urgency_note": "Eczema itself is managed at a planned appointment. Skin that becomes hot, swollen, weeping, crusted yellow, or painful may be infected and needs prompt review. Widespread blistering with fever needs urgent care.",
+      "questions_for_clinician": [
+        "What is likely to be triggering my flares?",
+        "How should I be caring for my skin between flares, not just during them?",
+        "How would I recognise an infection in the affected skin?",
+        "Should I be tested for contact allergies?"
+      ],
+      "source_note": "General patient-education description consistent with public dermatology guidance."
+    },
+
+    "psoriasis": {
+      "aliases": ["psoriasis", "plaque psoriasis", "psoriatic"],
+      "modality": "skin_image",
+      "what_it_is": "Psoriasis is a long-term immune-mediated condition in which skin cells are produced far faster than normal, building up into raised, scaly patches called plaques. It is not contagious.",
+      "why_it_happens": "Skin normally renews itself over about a month. In psoriasis the immune system mistakenly drives that process to complete in a few days, so cells pile up on the surface before the older ones have shed. That produces the characteristic thick plaque with silvery scale, and the inflammation underneath makes it red or darker and sometimes sore. It is a whole-body inflammatory condition rather than purely a skin one, which is why it is linked with joint and cardiovascular problems.",
+      "risk_factors": [
+        "A family history of psoriasis",
+        "Infections, particularly streptococcal throat infections, which can trigger a first episode",
+        "Stress",
+        "Smoking and heavy alcohol use",
+        "Some medicines, including lithium, beta-blockers and antimalarials",
+        "Skin injury, which can cause plaques to appear at the site",
+        "Obesity"
+      ],
+      "common_symptoms": [
+        "Raised plaques with silvery-white scale, commonly on elbows, knees, lower back and scalp",
+        "Itch or soreness, though some people have little of either",
+        "Nail changes - pitting, thickening, or separation from the nail bed",
+        "Joint pain and stiffness, which can indicate psoriatic arthritis",
+        "Cycles of flare and improvement"
+      ],
+      "what_happens_next": "Usually diagnosed by appearance; a skin biopsy is only occasionally needed. Because psoriasis is associated with psoriatic arthritis and with cardiovascular risk, a clinician would normally ask about joint symptoms and check blood pressure, glucose and lipids rather than treating it as skin-only.",
+      "urgency": "routine",
+      "urgency_note": "Usually managed at a planned appointment. Tell a clinician promptly about joint pain or stiffness, as early treatment of psoriatic arthritis protects the joints. Psoriasis covering most of the body with fever or feeling unwell is rare but needs urgent care.",
+      "questions_for_clinician": [
+        "What type of psoriasis is this, and how extensive is it?",
+        "Should I be assessed for psoriatic arthritis?",
+        "Do I need my blood pressure, cholesterol and glucose monitored because of this?",
+        "What tends to trigger flares in my case?"
+      ],
+      "source_note": "General patient-education description consistent with public dermatology guidance."
+    },
+
+    "rosacea": {
+      "aliases": ["rosacea", "acne rosacea"],
+      "modality": "skin_image",
+      "what_it_is": "Rosacea is a long-term condition affecting mainly the central face, causing flushing, persistent redness, visible small blood vessels and sometimes spots that resemble acne.",
+      "why_it_happens": "The small blood vessels of the face become over-reactive and dilate too readily, which produces flushing and, over time, persistent redness. Inflammation in the skin, an exaggerated response to Demodex mites that live harmlessly on everyone's skin, and sun damage to the vessel walls all appear to contribute. It is not caused by poor hygiene or by alcohol, though alcohol is a common trigger for flushing.",
+      "risk_factors": [
+        "Fair skin that flushes or burns easily, though rosacea occurs in all skin tones",
+        "Age between about 30 and 60",
+        "A family history of rosacea",
+        "Cumulative sun exposure",
+        "Common triggers: heat, spicy food, alcohol, hot drinks, exercise, stress and cold wind"
+      ],
+      "common_symptoms": [
+        "Flushing that comes and goes, especially across cheeks, nose, chin and forehead",
+        "Persistent redness in the central face",
+        "Visible small blood vessels",
+        "Small red bumps and pus-filled spots, without the blackheads seen in acne",
+        "Burning or stinging, and sensitivity to skincare products",
+        "Gritty, irritated eyes in ocular rosacea",
+        "Thickening of the skin of the nose in a minority of cases, usually after years"
+      ],
+      "what_happens_next": "Diagnosed by appearance and history; no test confirms it. A clinician would identify which features predominate, since that shapes management, and ask about eye symptoms because ocular involvement is common and easily missed.",
+      "urgency": "routine",
+      "urgency_note": "Normally reviewed at a planned appointment. Eye symptoms - grittiness, redness, or any change in vision - should be mentioned promptly, as ocular rosacea needs specific attention.",
+      "questions_for_clinician": [
+        "Which features of rosacea do I have, and which are most treatable?",
+        "Are my eyes involved?",
+        "What triggers should I try to identify and avoid?",
+        "What kind of sun protection and skincare suits rosacea-prone skin?"
+      ],
+      "source_note": "General patient-education description consistent with public dermatology guidance."
+    },
+
+    "urticaria": {
+      "aliases": ["urticaria", "hives", "nettle rash", "welts", "wheals"],
+      "modality": "skin_image",
+      "what_it_is": "Urticaria, commonly called hives, is a raised itchy rash of weals that appear suddenly. Individual weals typically come and go within 24 hours, often moving to different parts of the body.",
+      "why_it_happens": "Mast cells in the skin release histamine and other chemicals, which makes small blood vessels leak fluid into the surrounding tissue. That fluid produces the raised, pale-centred weal, and the same chemicals cause the itch. The trigger for that release can be an allergy, but very often it is an infection, physical pressure, heat or cold - and in chronic cases no trigger is ever identified, which is frustrating but not dangerous in itself.",
+      "risk_factors": [
+        "A recent viral infection, which is one of the most common triggers",
+        "Food or drug allergy, including to antibiotics and anti-inflammatories",
+        "Insect stings",
+        "Physical triggers such as pressure, cold, heat, sunlight or exercise",
+        "Stress",
+        "Autoimmune conditions, particularly in long-lasting urticaria"
+      ],
+      "common_symptoms": [
+        "Raised weals that itch, ranging from a few millimetres to large patches",
+        "Individual weals fading within 24 hours while new ones appear elsewhere",
+        "Skin that looks normal once a weal has gone, with no scarring",
+        "Sometimes deeper swelling of the lips, eyelids or hands, known as angioedema"
+      ],
+      "what_happens_next": "Usually diagnosed from the description and appearance. For a short-lived episode, testing rarely helps. For urticaria lasting more than six weeks a clinician may look for an underlying cause, though often none is found and it settles with time.",
+      "urgency": "prompt",
+      "urgency_note": "URGENT: hives together with swelling of the lips, tongue or throat, difficulty breathing or swallowing, wheeze, dizziness or feeling faint may be anaphylaxis - a medical emergency. Call emergency services immediately and use an adrenaline auto-injector if one has been prescribed. Hives alone, without those features, is not an emergency but is worth reviewing, especially if it keeps recurring.",
+      "questions_for_clinician": [
+        "Is any trigger identifiable in my case?",
+        "What symptoms would mean I should seek emergency care?",
+        "Is this likely to be short-lived or long-lasting?",
+        "Should I be referred for allergy assessment?"
+      ],
+      "source_note": "General patient-education description consistent with public dermatology and allergy guidance."
+    },
+
+    "fungal infections": {
+      "aliases": [
+        "fungal infections", "fungal infection", "tinea", "ringworm",
+        "dermatophyte", "candidiasis", "athlete's foot", "athletes foot"
+      ],
+      "modality": "skin_image",
+      "what_it_is": "Fungal skin infections are caused by fungi growing in the outer layer of the skin, nails or hair. Common forms include ringworm, athlete's foot and yeast infections of skin folds.",
+      "why_it_happens": "These fungi feed on keratin, the protein in the outer skin layer, and thrive in warm, moist conditions. That is why they favour feet, groin, armpits and skin folds, and why they spread readily in changing rooms, pools and through shared towels or footwear. Despite the name, ringworm involves no worm - it describes the ring-shaped rash.",
+      "risk_factors": [
+        "Warm, humid conditions and heavy sweating",
+        "Skin that stays damp - tight footwear, occlusive clothing, skin folds",
+        "Walking barefoot in communal showers, changing rooms or pool areas",
+        "Sharing towels, shoes or sports equipment",
+        "Diabetes",
+        "A weakened immune system",
+        "Contact with an infected person or animal"
+      ],
+      "common_symptoms": [
+        "An itchy rash, classically ring-shaped with a raised, scaly edge and clearer centre",
+        "Peeling, cracking or softening between the toes in athlete's foot",
+        "Red, moist, sometimes sore patches in skin folds",
+        "Thickened, discoloured or crumbling nails when nails are involved",
+        "Patchy hair loss with scaling when the scalp is involved"
+      ],
+      "what_happens_next": "Often diagnosed by appearance. Where the diagnosis is uncertain, or the nails or scalp are involved, a clinician may take skin scrapings or nail clippings for laboratory confirmation - that matters because nail and scalp infections need different and much longer treatment than skin ones.",
+      "urgency": "routine",
+      "urgency_note": "Usually managed at a planned appointment or via a pharmacist. Seek review sooner if you have diabetes or a weakened immune system, if the area becomes hot, swollen and painful, or if a rash thought to be fungal is spreading despite treatment.",
+      "questions_for_clinician": [
+        "Should this be confirmed with a skin scraping before treating it?",
+        "Are my nails or scalp involved, and does that change the approach?",
+        "How can I stop it coming back or spreading to others?",
+        "How long should treatment take before I see improvement?"
+      ],
+      "source_note": "General patient-education description consistent with public dermatology guidance."
+    },
+
+    "basal cell carcinoma": {
+      "aliases": ["basal cell carcinoma", "bcc", "rodent ulcer", "basal cell"],
+      "modality": "skin_image",
+      "what_it_is": "Basal cell carcinoma is the most common form of skin cancer. It arises from basal cells in the lower part of the epidermis, grows slowly and very rarely spreads to other parts of the body - but it does need treating, because it keeps growing locally and can damage nearby tissue.",
+      "why_it_happens": "Ultraviolet radiation, mostly from sunlight, damages DNA in basal cells. Damage accumulates over a lifetime, and when it affects the genes controlling cell division those cells begin to multiply without the normal limits. The long lag between exposure and appearance is why these typically show up on the face, ears, scalp and neck in later life.",
+      "risk_factors": [
+        "Cumulative lifetime sun exposure, and episodes of sunburn",
+        "Fair skin that burns easily, light hair and light eyes",
+        "Increasing age",
+        "Sunbed use",
+        "Previous skin cancer",
+        "A weakened immune system, including after an organ transplant",
+        "Previous radiotherapy to the area"
+      ],
+      "common_symptoms": [
+        "A pearly or waxy bump, sometimes with small visible blood vessels across it",
+        "A flat, scaly patch that does not resolve",
+        "A sore that bleeds, crusts, appears to heal and then returns",
+        "Slow growth over months or years",
+        "Usually painless"
+      ],
+      "what_happens_next": "This needs to be examined by a doctor, who will typically use a dermatoscope and, if the appearance is suspicious, arrange a biopsy - a small sample examined under a microscope. Only that can confirm what it is. Basal cell carcinoma is very treatable, and outcomes are excellent, which is precisely why it should not be left.",
+      "urgency": "prompt",
+      "urgency_note": "This is a form of skin cancer, so it needs a doctor's assessment without delay - arrange an appointment rather than waiting to see whether it changes. It is slow-growing and rarely spreads, so this is not an emergency, but treating it earlier means a smaller procedure and a better cosmetic result.",
+      "questions_for_clinician": [
+        "Does this need a biopsy to confirm what it is?",
+        "What are the treatment options for a lesion in this position?",
+        "Should the rest of my skin be checked?",
+        "How should I protect my skin and monitor for new lesions from now on?"
+      ],
+      "source_note": "General patient-education description consistent with public dermatology and oncology guidance."
+    },
+
+    "squamous cell carcinoma": {
+      "aliases": ["squamous cell carcinoma", "scc", "squamous cell"],
+      "modality": "skin_image",
+      "what_it_is": "Squamous cell carcinoma is the second most common skin cancer, arising from the flat keratinocytes that make up most of the epidermis. It grows faster than basal cell carcinoma and, unlike it, can spread to lymph nodes if left untreated - so it is treated more promptly.",
+      "why_it_happens": "As with basal cell carcinoma, accumulated ultraviolet damage to DNA is the main driver, and it commonly arises on skin with the most lifetime sun exposure. It can also develop from pre-cancerous rough patches called actinic keratoses, and less commonly in long-standing scars, chronic wounds or areas of chronic inflammation.",
+      "risk_factors": [
+        "Cumulative sun exposure and sunburn",
+        "Fair skin that burns easily",
+        "Increasing age",
+        "Sunbed use",
+        "Existing actinic keratoses or previous skin cancer",
+        "A weakened immune system, especially after an organ transplant, which raises risk substantially",
+        "Chronic wounds, burns or scars",
+        "Smoking, for lesions on the lip"
+      ],
+      "common_symptoms": [
+        "A firm, red nodule, or a rough, scaly, crusted patch",
+        "A sore that does not heal, or heals and reopens",
+        "Tenderness, which is more common than with basal cell carcinoma",
+        "Faster growth - over weeks to months rather than years",
+        "Commonly on the face, ears, lips, scalp, backs of hands and forearms"
+      ],
+      "what_happens_next": "Needs assessment by a doctor, with a biopsy to confirm the diagnosis and establish how the cells look under the microscope. A clinician would also examine nearby lymph nodes, because unlike basal cell carcinoma this type can spread. Treated early, the outlook is very good.",
+      "urgency": "urgent",
+      "urgency_note": "This is a form of skin cancer that can spread if left, so it needs a doctor's assessment quickly - arrange an appointment now rather than monitoring it yourself. It is not usually an emergency, but it should not wait weeks. A lesion that is growing rapidly, bleeding or ulcerating, or any new lump near it, should be reviewed urgently.",
+      "questions_for_clinician": [
+        "Does this need a biopsy, and how soon?",
+        "Should my lymph nodes be examined?",
+        "What are the treatment options and what will recovery involve?",
+        "How often should I have my skin checked from now on?"
+      ],
+      "source_note": "General patient-education description consistent with public dermatology and oncology guidance."
+    },
+
+    "melanoma": {
+      "aliases": ["melanoma", "malignant melanoma", "skin melanoma"],
+      "modality": "skin_image",
+      "what_it_is": "Melanoma is a cancer of melanocytes, the cells that produce skin pigment. It is far less common than the other skin cancers but considerably more serious, because it can spread to other parts of the body. Found and treated early, it is very often curable.",
+      "why_it_happens": "Ultraviolet radiation damages DNA in melanocytes. For melanoma, intense intermittent exposure - the pattern that causes sunburn, particularly in childhood - appears to matter more than steady cumulative exposure, which is why it can appear on skin that is not chronically sun-exposed. Genetic factors are significant too, and a proportion arise in people with many moles or a strong family history. Most melanomas appear on previously normal skin rather than in an existing mole.",
+      "risk_factors": [
+        "Episodes of sunburn, especially blistering sunburn and especially in childhood",
+        "Fair skin, light hair and eyes, and skin that burns rather than tans",
+        "A large number of moles, or unusual-looking (atypical) moles",
+        "A family or personal history of melanoma",
+        "Sunbed use, which raises risk substantially, more so when started young",
+        "A weakened immune system"
+      ],
+      "common_symptoms": [
+        "A new mole, or an existing one that changes in size, shape or colour",
+        "The ABCDE signs: Asymmetry, irregular Border, uneven Colour, Diameter over about 6mm, and Evolving or changing",
+        "A mole that itches, bleeds, crusts or becomes inflamed",
+        "A mole that looks clearly different from all your others",
+        "In darker skin, melanoma more often appears on palms, soles or under nails, so those deserve attention too"
+      ],
+      "what_happens_next": "Any lesion suspected of being melanoma should be seen by a doctor quickly. Assessment is by examination with a dermatoscope, and diagnosis requires removing the lesion for microscopic examination. If melanoma is confirmed, how deeply it has grown is the single most important factor in what follows - which is exactly why early assessment matters so much.",
+      "urgency": "urgent",
+      "urgency_note": "URGENT. Melanoma can spread, and how deep it is when found is the main factor in outcome. Arrange to see a doctor as soon as possible - within days, not weeks. Do not wait to see whether it changes further. Note that an automated image result is not a diagnosis; a great many benign moles look concerning and only examination and biopsy can tell.",
+      "questions_for_clinician": [
+        "How soon can this be examined, and does it need removing for biopsy?",
+        "Should the rest of my skin and my lymph nodes be checked?",
+        "What did the biopsy show about depth, and what does that mean?",
+        "Should my close family be screened, and how should I monitor my skin?"
+      ],
+      "source_note": "General patient-education description consistent with public dermatology and oncology guidance."
+    },
+
+    "pituitary tumor": {
+      "aliases": ["pituitary", "pituitary tumor", "pituitary tumour", "pituitary adenoma", "pituitary_tumor"],
+      "modality": "brain_image",
+      "what_it_is": "A pituitary tumour is a growth in the pituitary gland, a pea-sized gland at the base of the brain that controls much of the body's hormone system. The overwhelming majority are benign adenomas.",
+      "why_it_happens": "Cells in the pituitary gland multiply beyond their normal limits. The effects come from two directions: the tumour can produce excess hormone, or it can press on surrounding structures - most notably the optic nerves crossing just above it, which is why visual field changes can be an early sign.",
+      "risk_factors": [
+        "Usually none identifiable",
+        "Rare inherited syndromes such as multiple endocrine neoplasia type 1 (MEN1)",
+        "A family history of pituitary tumours"
+      ],
+      "common_symptoms": [
+        "Loss of peripheral vision, classically to the outer sides of both eyes",
+        "Headaches",
+        "Symptoms of hormone excess or deficiency - unexplained weight change, fatigue, changes in periods, reduced libido, excessive thirst",
+        "Sometimes no symptoms at all, found incidentally on a scan"
+      ],
+      "what_happens_next": "Assessment usually combines a formal radiology report with blood tests of pituitary hormone levels and a formal visual field test, coordinated by an endocrinologist and often a neurosurgeon. Imaging alone cannot say whether the gland is over- or under-producing hormones.",
+      "urgency": "urgent",
+      "urgency_note": "A suspected pituitary lesion needs prompt specialist assessment including hormone testing and a formal radiology report. Sudden severe headache with visual loss needs emergency care.",
+      "questions_for_clinician": [
+        "What did the radiologist's formal report say?",
+        "Do I need pituitary hormone blood tests?",
+        "Should I have a formal visual field test?",
+        "Which specialist is coordinating this?"
+      ],
+      "source_note": "General patient-education description consistent with public endocrinology information."
+    }
+  }
+}

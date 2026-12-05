@@ -1,0 +1,46 @@
+# ==== Phase 1: Core web app ====
+Flask==3.0.3
+Flask-Cors==4.0.1
+python-dotenv==1.0.1
+Werkzeug==3.0.3
+requests==2.32.3
+
+# ==== Phase 2: ML models (installed when you're ready to load your .keras models) ====
+tensorflow==2.16.1
+numpy==1.26.4
+Pillow==10.4.0
+opencv-python-headless==4.10.0.84
+
+# scikit-learn model support (e.g. an SVM/RandomForest classifier over
+# extracted CNN features, saved as .pkl/.joblib). Pin this to match the
+# version your model was actually pickled with - unpickling across a
+# scikit-learn version mismatch can silently produce wrong behavior.
+# Your SKin.pkl was saved with scikit-learn 1.6.1.
+scikit-learn==1.6.1
+joblib==1.4.2
+
+# ==== Phase 4: OCR for medical reports (no ML classifier is used on reports) ====
+# OCR_ENGINE in .env selects which of these is used at runtime.
+# easyocr is the default: pip-installable, no system binary required.
+# It downloads its recognition weights on first use, so the first report
+# upload needs internet access once.
+easyocr==1.7.1
+# pytesseract==0.3.13         # needs the Tesseract program installed separately
+# paddleocr==2.8.1            # best on tables/lab layouts; also needs: paddlepaddle==2.6.1
+
+# ==== Phase 5: RAG ====
+sentence-transformers==3.0.1
+faiss-cpu==1.8.0
+
+# ==== Phase 6: LLM provider clients (uncomment what you use) ====
+# anthropic==0.34.2
+# openai==1.43.0
+
+# ==== Phase 7: Firebase ====
+firebase-admin==6.5.0
+
+# ==== Phase 8: YouTube ====
+google-api-python-client==2.144.0
+
+# ==== Testing ====
+pytest==8.3.2

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} — CapMed{% endblock %}
+{% block body %}
+<div class="error-page">
+  <div class="brand-mark">
+    {% include "_pulse_icon.html" %}
+    CapMed
+  </div>
+  <div class="code">{{ code }}</div>
+  <h1>{{ message }}</h1>
+  <p>If this keeps happening, check the terminal running the app — the full technical
+     details are logged there.</p>
+  <a class="btn btn-ghost" href="{{ url_for('index') }}">Back to the app</a>
+</div>
+{% endblock %}
